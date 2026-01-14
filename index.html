@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Zapetlone audio</title>
+    <style>
+        body{
+            background: #0f172a;
+            color: #e5e7eb;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+            padding: 40px;
+
+        }
+
+        h1,h2 {
+            color: #38bdf8;
+
+        }
+
+        section{
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #020617;
+            border-radius: 10px;
+        }
+
+        audio{
+            margin: 10px 0;
+            width: 300px;
+        }
+
+        button{
+            padding: 10px 20px;
+            background: #38bdf8;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #0ea5e9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1> Projekt audio </h1>
+    <section>
+        <h2> Zapetlony ambient </h2>
+        <audio id="ambient" src="ambient.mp3" loop> </audio>
+        <br>
+        <button onclick="wlaczAmbient()"> Wlacz/Wylacz ambient</button>
+    </section>
+
+    <section>
+        <h2>Monolog</h2>
+        <p>Przed odszumieniem</p>
+        <audio controls src="monologPrzed.mp3"></audio>
+        <p>Po odszumieniu</p>
+        <audio controls src="monologPo.mp3"></audio>
+
+    </section>
+
+    <section>
+        <h2>Ambient i efekt</h2>
+
+        <audio id="effect" src="efekt.mp3"></audio>
+        <br><br>
+        <button onclick="wlaczProjekt()">Odtworz projekt</button>
+
+    </section>
+
+    <script>
+        const ambient = document.getElementById("ambient");
+        const effect = document.getElementById("effect");
+
+        function wlaczAmbient() {
+            if (ambient.paused) {
+                ambient.volume = 0.4
+                ambient.play();
+            } else {
+                ambient.pause();
+            }
+
+        }
+
+        function wlaczProjekt(){
+            ambient.volume = 0.3;
+            ambient.play();
+
+            effect.currentTime = 0;
+            effect.volume = 1.0;
+            effect.play();
+        }
+
+    </script>
+</body>
+</html>
